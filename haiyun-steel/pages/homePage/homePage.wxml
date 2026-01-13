@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 账号信息卡片 -->
+  <view class="card account-card">
+    <view class="card-title">账号信息</view>
+    <view class="account-info">
+      <view class="account-avatar">
+        <text class="avatar-text">{{userInfo.nickName ? userInfo.nickName.charAt(0) : '用'}}</text>
+      </view>
+      <view class="account-details">
+        <view class="account-name">{{userInfo.nickName || '未登录'}}</view>
+        <view class="account-company">{{userInfo.company || '未绑定公司'}}</view>
+      </view>
+      <view class="account-actions">
+        <button class="account-btn" bindtap="goToProfile">个人中心</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告通知栏 -->
+  <view class="card notice-card">
+    <view class="card-title">
+      <text>公告通知</text>
+      <text wx:if="notices.length > 3" class="more-btn" bindtap="toggleNotices">
+        {{showAllNotices ? '收起' : '更多'}}
+      </text>
+    </view>
+    <view class="notice-list">
+      <view class="notice-item" wx:for="{{showAllNotices ? notices : notices.slice(0, 3)}}" wx:key="id">
+        <view class="notice-content">{{item.content}}</view>
+        <view class="notice-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息卡片 -->
+  <view class="card order-card">
+    <view class="card-title">订单信息</view>
+    <view class="order-stats">
+      <view class="order-stat-item" bindtap="goToOrderList" data-status="pending">
+        <view class="order-stat-number">{{orderStats.pending}}</view>
+        <view class="order-stat-label">待处理</view>
+      </view>
+      <view class="order-stat-item" bindtap="goToOrderList" data-status="processing">
+        <view class="order-stat-number">{{orderStats.processing}}</view>
+        <view class="order-stat-label">处理中</view>
+      </view>
+      <view class="order-stat-item" bindtap="goToOrderList" data-status="completed">
+        <view class="order-stat-number">{{orderStats.completed}}</view>
+        <view class="order-stat-label">已完成</view>
+      </view>
+      <view class="order-stat-item" bindtap="goToOrderList" data-status="cancelled">
+        <view class="order-stat-number">{{orderStats.cancelled}}</view>
+        <view class="order-stat-label">已取消</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订购入口卡片 -->
+  <view class="card order-entry-card">
+    <view class="order-entry-content">
+      <view class="order-entry-info">
+        <text class="order-entry-text">欢迎使用海耘钢铁期货订购平台</text>
+        <text class="order-entry-subtext">选择您需要的产品开始订购</text>
+      </view>
+      <button class="order-entry-btn" bindtap="goToProductCategory">
+        进入产品分类
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="section-title">产品信息</view>
+  
+  <view class="product-info">
+    <view class="product-info-item">
+      <text class="label">产品分类：</text>
+      <text class="value">{{categoryName}}</text>
+    </view>
+    <view class="product-info-item">
+      <text class="label">产品名称：</text>
+      <text class="value">{{subcategoryName}}</text>
+    </view>
+    <view class="product-info-item">
+      <text class="label">生产钢厂：</text>
+      <text class="value">{{supplier}}</text>
+    </view>
+  </view>
+  
+  <view class="divider"></view>
+  
+  <view class="section-title">订单详情</view>
+  
+  <view class="order-form">
+    <view class="form-group">
+      <input 
+        class="form-input" 
+        placeholder="请输入厚度（mm）" 
+        placeholder-class="placeholder-style"
+        bindinput="bindThicknessInput"
+        value="{{thickness}}"
+      />
+    </view>
+    
+    <view class="form-group">
+      <input 
+        class="form-input" 
+        placeholder="请输入宽度（mm）" 
+        placeholder-class="placeholder-style"
+        bindinput="bindWidthInput"
+        value="{{width}}"
+      />
+    </view>
+    
+    <view class="form-group">
+      <input 
+        class="form-input" 
+        placeholder="请输入牌号" 
+        placeholder-class="placeholder-style"
+        bindinput="bindGradeInput"
+        value="{{grade}}"
+      />
+    </view>
+    
+    <view class="form-group">
+      <input 
+        class="form-input" 
+        placeholder="请输入重量（吨）" 
+        placeholder-class="placeholder-style"
+        bindinput="bindWeightInput"
+        value="{{weight}}"
+      />
+    </view>
+    
+    <view class="form-group">
+      <input 
+        class="form-input" 
+        placeholder="请输入交货地点" 
+        placeholder-class="placeholder-style"
+        bindinput="bindDeliveryLocationInput"
+        value="{{deliveryLocation}}"
+      />
+    </view>
+  </view>
+  
+  <button 
+    class="form-button" 
+    bindtap="submitOrder"
+  >
+    提交订单
+  </button>
+</view>

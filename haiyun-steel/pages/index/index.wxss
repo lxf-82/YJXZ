@@ -1,0 +1,121 @@
+/* index.wxss */
+.login-container {
+  padding: 20rpx;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #f5f5f5;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.company-name {
+  font-size: 48rpx;
+  color: #007AFF;
+  text-align: center;
+  margin-bottom: 10rpx;
+  font-weight: 600;
+}
+
+.login-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 80rpx;
+  background: linear-gradient(135deg, #007AFF, #0056b3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 0 20rpx;
+}
+
+.form-group {
+  width: 100%;
+  max-width: 600rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 15rpx;
+  font-size: 32rpx;
+  background-color: white;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-align: center;
+  height: 92rpx;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #007AFF;
+  box-shadow: 0 0 0 4rpx rgba(0, 122, 255, 0.1);
+}
+
+.form-button {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 24rpx;
+  background-color: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 15rpx;
+  font-size: 32rpx;
+  margin-top: 30rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 122, 255, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 92rpx;
+  box-sizing: border-box;
+}
+
+.form-button:hover {
+  background-color: #0056b3;
+  box-shadow: 0 6rpx 20rpx rgba(0, 122, 255, 0.4);
+  transform: translateY(-2rpx);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 40rpx;
+  font-size: 28rpx;
+  color: #666666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-link navigator {
+  color: #007AFF;
+  margin-left: 10rpx;
+  font-weight: 500;
+}
+
+.forgot-password {
+  text-align: center;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+}
+
+.forgot-password text {
+  color: #007AFF;
+  font-weight: 500;
+}
+
+.forgot-password text:active {
+  opacity: 0.8;
+}
+
+.placeholder-style {
+  color: #999999;
+  text-align: center;
+}

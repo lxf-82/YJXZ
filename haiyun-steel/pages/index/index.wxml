@@ -1,0 +1,39 @@
+<view class="login-container">
+  <view class="company-name">上海海耘</view>
+  <view class="login-title">钢材期货订购平台</view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入姓名" 
+      placeholder-class="placeholder-style"
+      bindinput="bindNameInput"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入密码" 
+      placeholder-class="placeholder-style"
+      password="true"
+      bindinput="bindPasswordInput"
+    />
+  </view>
+  
+  <button 
+    class="form-button" 
+    bindtap="login"
+  >
+    登录
+  </button>
+  
+  <view class="register-link">
+    <text>还没有账号？</text>
+    <navigator url="/pages/register/register" hover-class="navigator-hover">立即注册</navigator>
+  </view>
+  
+  <view class="forgot-password">
+    <text bindtap="forgotPassword">忘记密码？</text>
+  </view>
+</view>

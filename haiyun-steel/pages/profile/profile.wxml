@@ -1,0 +1,96 @@
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-info-section">
+    <view class="user-avatar" bindtap="uploadAvatar">
+      <image wx:if="{{userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" class="avatar-image"></image>
+      <text wx:else class="avatar-text">{{userInfo.nickName ? userInfo.nickName.charAt(0) : '用'}}</text>
+      <view class="avatar-edit-icon">📷</view>
+    </view>
+    <view class="user-details">
+      <view class="user-name">{{userInfo.nickName || '未登录'}}</view>
+      <view class="user-company">{{userInfo.company || '未绑定公司'}}</view>
+      <button class="edit-btn" bindtap="editProfile">编辑资料</button>
+    </view>
+  </view>
+
+  <!-- 账户设置 -->
+  <view class="menu-section">
+    <view class="menu-title">账户设置</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToPersonalInfo">
+        <view class="menu-icon">👤</view>
+        <view class="menu-text">个人信息</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToCompanyInfo">
+        <view class="menu-icon">🏢</view>
+        <view class="menu-text">公司信息</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToSalesmanInfo">
+        <view class="menu-icon">👥</view>
+        <view class="menu-text">修改业务员</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToSecurity">
+        <view class="menu-icon">🔒</view>
+        <view class="menu-text">安全设置</view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单管理 -->
+  <view class="menu-section">
+    <view class="menu-title">订单管理</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToAllOrders">
+        <view class="menu-icon">📋</view>
+        <view class="menu-text">全部订单</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToPendingOrders">
+        <view class="menu-icon">⏳</view>
+        <view class="menu-text">待处理订单</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToCompletedOrders">
+        <view class="menu-icon">✅</view>
+        <view class="menu-text">已完成订单</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToCancelledOrders">
+        <view class="menu-icon">❌</view>
+        <view class="menu-text">已取消订单</view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帮助支持 -->
+  <view class="menu-section">
+    <view class="menu-title">帮助支持</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToHelpCenter">
+        <view class="menu-icon">❓</view>
+        <view class="menu-text">帮助中心</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToFeedback">
+        <view class="menu-icon">💬</view>
+        <view class="menu-text">意见反馈</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToAboutUs">
+        <view class="menu-icon">ℹ️</view>
+        <view class="menu-text">关于我们</view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

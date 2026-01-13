@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">业务员信息</view>
+    <view class="info-item">
+      <text class="info-label">当前业务员：</text>
+      <text class="info-content">{{userInfo.salesmanName || '未分配'}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">修改业务员</view>
+    <view class="info-item">
+      <text class="info-label">替换原因：</text>
+      <textarea class="reason-textarea" placeholder="请输入替换业务员的原因" bindinput="bindReasonInput" value="{{changeReason}}"></textarea>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="sendRequest">
+    发送请求
+  </button>
+</view>

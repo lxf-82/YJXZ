@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 客服信息卡片 -->
+  <view class="card info-card">
+    <view class="card-title">客服信息</view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <view class="contact-icon">📞</view>
+        <view class="contact-details">
+          <view class="contact-label">服务热线</view>
+          <view class="contact-value" bindtap="makePhoneCall">021-52382355</view>
+        </view>
+      </view>
+      <view class="contact-item">
+        <view class="contact-icon">📧</view>
+        <view class="contact-details">
+          <view class="contact-label">电子邮箱</view>
+          <view class="contact-value" bindtap="sendEmail">haiyunsteel@163.com</view>
+        </view>
+      </view>
+      <view class="contact-item">
+        <view class="contact-icon">📍</view>
+        <view class="contact-details">
+          <view class="contact-label">公司地址</view>
+          <view class="contact-value">上海市静安区愚园108大厦1211室</view>
+        </view>
+      </view>
+      <view class="contact-item">
+        <view class="contact-icon">⏰</view>
+        <view class="contact-details">
+          <view class="contact-label">服务时间</view>
+          <view class="contact-value">工作日 9:00-18:00</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 在线客服卡片 -->
+  <view class="card service-card">
+    <view class="card-title">在线客服</view>
+    <view class="online-service">
+      <view class="service-intro">如有任何问题，欢迎随时联系我们的在线客服</view>
+      <button class="service-btn" bindtap="startChat">
+        <view class="wechat-bubble">💬</view>
+        <view class="service-text">微信客服</view>
+      </button>
+      <view class="service-note">在线客服服务时间：工作日 9:00-18:00</view>
+    </view>
+  </view>
+
+  <!-- 常见问题卡片 -->
+  <view class="card faq-card">
+    <view class="card-title">常见问题</view>
+    <view class="faq-list">
+      <view class="faq-item" bindtap="toggleFaq" data-index="0">
+        <view class="faq-question">
+          <view class="faq-question-text">如何查询订单状态？</view>
+          <view class="faq-arrow {{expandedFaq === 0 ? 'expanded' : ''}}">▼</view>
+        </view>
+        <view class="faq-answer" wx:if="expandedFaq === 0">
+          您可以在"订单管理"页面查看所有订单的状态，包括待处理、处理中、已完成和已取消的订单。
+        </view>
+      </view>
+      <view class="faq-item" bindtap="toggleFaq" data-index="1">
+        <view class="faq-question">如何修改订单信息？</view>
+        <view class="faq-arrow {{expandedFaq === 1 ? 'expanded' : ''}}">▼</view>
+      </view>
+      <view class="faq-answer" wx:if="expandedFaq === 1">
+        订单提交后，您可以在订单状态为"待处理"时取消订单并重新下单，或联系客服协助修改订单信息。
+      </view>
+      <view class="faq-item" bindtap="toggleFaq" data-index="2">
+        <view class="faq-question">支付方式有哪些？</view>
+        <view class="faq-arrow {{expandedFaq === 2 ? 'expanded' : ''}}">▼</view>
+      </view>
+      <view class="faq-answer" wx:if="expandedFaq === 2">
+        我们支持微信支付、支付宝、银行转账等多种支付方式，具体以实际支付页面为准。
+      </view>
+    </view>
+  </view>
+</view>

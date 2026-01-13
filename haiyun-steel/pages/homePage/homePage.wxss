@@ -1,0 +1,215 @@
+/* homePage.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.more-btn {
+  font-size: 26rpx;
+  color: #007AFF;
+  font-weight: normal;
+  cursor: pointer;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.more-btn:active {
+  background-color: rgba(0, 122, 255, 0.1);
+}
+
+/* 账号信息卡片 */
+.account-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.account-details {
+  flex: 1;
+}
+
+.account-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.account-company {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.account-btn {
+  background-color: #007AFF;
+  color: #ffffff;
+  font-size: 28rpx;
+  padding: 10rpx 30rpx;
+  border-radius: 40rpx;
+  border: none;
+  line-height: normal;
+  height: auto;
+}
+
+.account-btn::after {
+  border: none;
+}
+
+/* 公告通知卡片 */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.notice-item:last-child {
+  border-bottom: none;
+}
+
+.notice-content {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.notice-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 订单信息卡片 */
+.order-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.order-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  padding: 20rpx 0;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.order-stat-item:active {
+  background-color: #f5f5f5;
+}
+
+.order-stat-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #007AFF;
+  margin-bottom: 8rpx;
+}
+
+.order-stat-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 订购入口卡片 */
+.order-entry-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.order-entry-info {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.order-entry-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.order-entry-subtext {
+  font-size: 28rpx;
+  color: #666666;
+  display: block;
+}
+
+.order-entry-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 24rpx 120rpx;
+  border-radius: 60rpx;
+  border: none;
+  line-height: normal;
+  height: auto;
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.3);
+}
+
+.order-entry-btn::after {
+  border: none;
+}
+
+.order-entry-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.2);
+}

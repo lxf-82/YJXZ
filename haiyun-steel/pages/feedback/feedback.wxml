@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <text class="title">意见反馈</text>
+    <text class="back" bindtap="goBack">返回</text>
+  </view>
+  
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">反馈类型</text>
+      <picker bindchange="bindTypeChange" value="{{typeIndex}}" range="{{feedbackTypes}}">
+        <view class="picker">
+          {{feedbackTypes[typeIndex]}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">反馈内容</text>
+      <textarea placeholder="请详细描述您的问题或建议" bindinput="bindContentInput" value="{{content}}" class="textarea"></textarea>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">联系方式</text>
+      <input placeholder="请留下您的联系方式，以便我们回复" bindinput="bindContactInput" value="{{contact}}" class="input"></input>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">上传图片（选填）</text>
+      <view class="upload-section">
+        <view class="upload-btn" bindtap="chooseImage">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">添加图片</text>
+        </view>
+        <view class="image-list">
+          <view class="image-item" wx:for="{{images}}" wx:key="{{index}}">
+            <image src="{{item}}" class="image"></image>
+            <text class="delete-icon" bindtap="deleteImage" data-index="{{index}}">×</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <button class="submit-btn" bindtap="submitFeedback">提交反馈</button>
+</view>

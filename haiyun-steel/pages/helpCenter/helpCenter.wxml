@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="header">
+    <text class="title">帮助中心</text>
+    <text class="back" bindtap="goBack">返回</text>
+  </view>
+  
+  <view class="menu-section">
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">如何注册账号？</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">如何下单订购？</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">如何修改个人信息？</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">如何查看订单状态？</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">如何联系客服？</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="showAnswer">
+      <view class="menu-text">常见问题解答</view>
+      <view class="menu-arrow">></view>
+    </view>
+  </view>
+</view>

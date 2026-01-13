@@ -1,0 +1,160 @@
+<view class="container">
+  <view class="header">
+    <view class="page-title">用户注册</view>
+  </view>
+  
+  <view class="content">
+    <view class="section-title">个人信息</view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入姓名" 
+      placeholder-class="placeholder-style"
+      bindinput="bindNameInput"
+      value="{{name}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入手机号" 
+      placeholder-class="placeholder-style"
+      bindinput="bindPhoneInput"
+      value="{{phone}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入密码" 
+      placeholder-class="placeholder-style"
+      password="true"
+      bindinput="bindPasswordInput"
+      value="{{password}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请确认密码" 
+      placeholder-class="placeholder-style"
+      password="true"
+      bindinput="bindConfirmPasswordInput"
+      value="{{confirmPassword}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <view class="form-label">请选择为您提供服务的业务员</view>
+    <picker 
+      bindchange="bindSalesmanChange" 
+      value="{{salesmanIndex}}" 
+      range="{{salesmen}}"
+      range-key="name"
+    >
+      <view class="form-picker">
+        {{salesmen[salesmanIndex] ? salesmen[salesmanIndex] : '请选择业务员'}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="divider"></view>
+  
+  <view class="section-title">公司信息</view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入公司名称" 
+      placeholder-class="placeholder-style"
+      bindinput="bindCompanyNameInput"
+      value="{{companyName}}"
+      disabled="{{autoFilled}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入统一社会信用代码" 
+      placeholder-class="placeholder-style"
+      bindinput="bindCreditCodeInput"
+      value="{{creditCode}}"
+      disabled="{{autoFilled}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入法定代表人" 
+      placeholder-class="placeholder-style"
+      bindinput="bindLegalPersonInput"
+      value="{{legalPerson}}"
+      disabled="{{autoFilled}}"
+    />
+  </view>
+  
+  <view class="form-group">
+    <input 
+      class="form-input" 
+      placeholder="请输入注册地址" 
+      placeholder-class="placeholder-style"
+      bindinput="bindAddressInput"
+      value="{{address}}"
+      disabled="{{autoFilled}}"
+    />
+  </view>
+  
+  <view class="divider"></view>
+  
+  <view class="section-title">文件上传</view>
+  
+  <view class="upload-section">
+    <view class="upload-title">营业执照</view>
+    <button 
+      class="upload-button" 
+      bindtap="uploadLicense"
+    >
+      上传营业执照
+    </button>
+    <text wx:if="{{licenseUrl}}">已上传: {{licenseUrl}}</text>
+    <button 
+      class="upload-button" 
+      bindtap="autoFillLicenseInfo"
+      wx:if="{{licenseUrl}}"
+    >
+      自动填写信息
+    </button>
+  </view>
+  
+  <view class="upload-section">
+    <view class="upload-title">开票资料</view>
+    <button 
+      class="upload-button" 
+      bindtap="uploadInvoice"
+    >
+      上传开票资料
+    </button>
+    <text wx:if="{{invoiceUrl}}">已上传: {{invoiceUrl}}</text>
+    <button 
+      class="upload-button" 
+      bindtap="autoFillInvoiceInfo"
+      wx:if="{{invoiceUrl}}"
+    >
+      自动填写信息
+    </button>
+  </view>
+  
+  <button 
+    class="form-button" 
+    bindtap="register"
+  >
+    注册
+  </button>
+  </view>
+</view>

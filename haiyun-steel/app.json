@@ -1,0 +1,53 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/index/index",
+    "pages/forgotPassword/forgotPassword",
+    "pages/homePage/homePage",
+    "pages/profile/profile",
+    "pages/orderManagement/orderManagement",
+    "pages/contactService/contactService",
+    "pages/register/register",
+    "pages/productCategory/productCategory",
+    "pages/productDetail/productDetail",
+    "pages/orderInfo/orderInfo",
+    "pages/personalInfo/personalInfo",
+    "pages/companyInfo/companyInfo",
+    "pages/salesmanInfo/salesmanInfo",
+    "pages/security/security",
+    "pages/helpCenter/helpCenter",
+    "pages/feedback/feedback",
+    "pages/aboutUs/aboutUs"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#007AFF",
+    "navigationBarTitleText": "海耘钢铁—钢材期货订购平台",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/homePage/homePage",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/orderManagement/orderManagement",
+        "text": "订单管理"
+      },
+      {
+        "pagePath": "pages/contactService/contactService",
+        "text": "联系客服"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

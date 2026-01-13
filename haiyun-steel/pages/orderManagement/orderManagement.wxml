@@ -1,0 +1,68 @@
+<view class="container">
+
+  <!-- 订单状态筛选 -->
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="filter-tab {{activeFilter === 'all' ? 'active' : ''}}" bindtap="switchFilter" data-filter="all">全部</view>
+      <view class="filter-tab {{activeFilter === 'pending' ? 'active' : ''}}" bindtap="switchFilter" data-filter="pending">待处理</view>
+      <view class="filter-tab {{activeFilter === 'processing' ? 'active' : ''}}" bindtap="switchFilter" data-filter="processing">处理中</view>
+      <view class="filter-tab {{activeFilter === 'completed' ? 'active' : ''}}" bindtap="switchFilter" data-filter="completed">已完成</view>
+      <view class="filter-tab {{activeFilter === 'cancelled' ? 'active' : ''}}" bindtap="switchFilter" data-filter="cancelled">已取消</view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-item" wx:for="{{orders}}" wx:key="orderId">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <view class="order-id">订单编号：{{item.orderId}}</view>
+        <view class="order-status {{item.status === 'pending' ? 'pending' : item.status === 'processing' ? 'processing' : item.status === 'completed' ? 'completed' : 'cancelled'}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+
+      <!-- 订单内容 -->
+      <view class="order-content">
+        <view class="order-info">
+          <view class="info-item">
+            <text class="label">产品名称：</text>
+            <text class="value">{{item.productName}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">规格型号：</text>
+            <text class="value">{{item.specifications}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">数量：</text>
+            <text class="value">{{item.quantity}} {{item.unit}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">总金额：</text>
+            <text class="value price">¥{{item.totalAmount}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">下单时间：</text>
+            <text class="value">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <view class="order-actions">
+          <button class="action-btn" wx:if="item.status === 'pending'" bindtap="cancelOrder" data-order-id="{{item.orderId}}">取消订单</button>
+          <button class="action-btn" wx:if="item.status === 'completed'" bindtap="viewDetails" data-order-id="{{item.orderId}}">查看详情</button>
+          <button class="action-btn" wx:if="item.status === 'cancelled'" bindtap="deleteOrder" data-order-id="{{item.orderId}}">删除订单</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空订单提示 -->
+  <view class="empty-order" wx:if="orders.length === 0">
+    <view class="empty-icon">📦</view>
+    <view class="empty-text">暂无订单</view>
+    <button class="empty-btn" bindtap="goToProductCategory">去下单</button>
+  </view>
+</view>
